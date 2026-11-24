@@ -8,10 +8,10 @@ while count <= 10:
    if guess > 100 or guess < 1:
        print("Please enter a guess between 1-100.")
    else:
-       if (diff >= -5 and diff <= -1) or (diff <= 5 and diff >= 1):
+       if (diff >= -5 and diff <= -1) or (1<=diff<=5):
            print("hot")
            count = count+1
-       elif (diff >= -16 and diff <= -5) or (diff <= 6 and diff >= 16):
+       elif (diff >= -16 and diff <= -5) or (6<=diff<=16):
            print("warm")
            count = count+1
        elif (diff >= -30 and diff <= -16) or (diff >= 16 and diff >= 30):
@@ -24,7 +24,7 @@ while count <= 10:
            print("Guessed correctly!")
            break
    print(f"{guessleft} guesses left.")
-   if count == 10:
+   if count == 11:
        print("You have guessed ten times, you lost!")
        print("The number was",num)
        break
