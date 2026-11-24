@@ -1,31 +1,27 @@
-import random
-num = random.randint(1,100)
-count = 1
-while count <= 10:
-   guess = int(input("Please enter your guess: "))
-   guessleft = 10-count
-   diff = num-guess
-   if guess > 100 or guess < 1:
-       print("Please enter a guess between 1-100.")
-   else:
-       if (diff >= -5 and diff <= -1) or (1<=diff<=5):
-           print("hot")
-           count = count+1
-       elif (diff >= -16 and diff <= -5) or (6<=diff<=16):
-           print("warm")
-           count = count+1
-       elif (diff >= -30 and diff <= -16) or (diff >= 16 and diff >= 30):
-           print("cold")
-           count = count+1
-       elif diff <= -31 or diff >= 31:
-           print("freezing")
-           count = count+1
-       else:
-           print("Guessed correctly!")
-           break
-   print(f"{guessleft} guesses left.")
-   if count == 11:
-       print("You have guessed ten times, you lost!")
-       print("The number was",num)
-       break
+def ReadProductIDs():
+    codes = []
+    in_file = open("products.txt", "r")
+    line = in_file.readline()
+    while line != "":
+        code = line.strip()
+        if code == None:
+            break
+        else:
+            codes.append(int(code))
+        line = in_file.readline()
+    in_file.close()
+    return codes
 
+
+def BinarySearch(data,target):
+    right = len(data)-1
+    left = 0
+    while left <= right:
+        mid = (right+left) // 2
+        if data[mid] > target:
+            right = mid-1
+        elif data[mid] < target:
+            left = mid+1
+        elif data[mid] == target:
+            return mid
+    return -1
