@@ -1,14 +1,23 @@
-students = [
-    {"name": "Hermione", "house": "Gryffindor"},
-    {"name": "Harry", "house": "Gryffindor"},
-    {"name": "Ron", "house": "Gryffindor"},
-    {"name": "Draco", "house": "Slytherin"},
-    {"name": "Padma", "house": "Ravenclaw"},
-]
+class Account():
+    def __init__(self):
+        self._balance = 0
 
-houses = set()
-for student in students:
-    houses.add(student["house"])
+    @property
+    def balance(self):
+        return self._balance
 
-for house in sorted(houses):
-    print(house)
+    def deposit(self,n):
+        self._balance += n
+
+    def withdraw(self,n):
+        self._balance -= n
+
+def main():
+    account = Account()
+    print("Balance:", account.balance)
+    account.deposit(100)
+    account.withdraw(50)
+    print("Balance: ", account.balance)
+
+if __name__ == "__main__":
+    main()
