@@ -1,5 +1,5 @@
-def meow(n:int):
+def meow(n:int)-> None:
     for _ in range(n):
         print("MEOW")
-num = input("Number: ")
+num: int = int(input("Number: "))
 meow(num)
