@@ -1,5 +1,9 @@
-def meow(n:int)-> None:
-    for _ in range(n):
-        print("MEOW")
-num: int = int(input("Number: "))
-meow(num)
+import sys
+
+if len(sys.argv) == 1:
+    print("meow")
+elif len(sys.argv) == 3 and sys.argv[1] == "-n":
+    n = int(sys.argv[2])
+    print("meow\n")*n
+else:
+    print("usage: meows.py")
