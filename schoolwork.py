@@ -1,29 +1,26 @@
-stack = [None]*5
-first = 0
+marks = [
+    [75, 82, 91],
+    [65, 72, 58],
+    [90, 95, 88],
+    [45, 62, 53]
+]
+coltotals = []
+avgs = []
+for col in range(len(marks[0])):
+    total = 0
+    for row in range(len(marks)):
+        num = marks[row][col]
+        total += num
+    avg = total/4
+    avgs.append(avg)
+lowestexam = avgs[0]
+lowestexamindex = 0
+for i in range(len(avgs)):
+    if avgs[i] < lowestexam:
+        lowestexam = avgs[i]
+        lowestexamindex = i
+for i in range(0,len(avgs)):
+    print(f"Exam {i} average: {avgs[i]}")
 
-def push(item):
-    global stack,first
-    if first == 5:
-        print("Stack overflow")
-    else:
-        stack[first] = item
-        first = first+1
-        return True
-
-def pop():
-    global stack, first
-    if first == 0:
-        print("Stack underflow")
-    else:
-        first -= 1
-        item = stack[first]
-        return item
-push(2)
-push(4)
-push(6)
-push(8)
-push(10)
-push(12)
-
-print(pop())
-print(pop())
+print(f"Lowest average: {lowestexam}")
+print(f"Exam index: {lowestexamindex}")
