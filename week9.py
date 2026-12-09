@@ -1,5 +1,4 @@
-def total(gal,sic,knu):
-    return(gal*17+sic)*29+knu
+def f(*args,**kwargs):
+    print("Positional: ",args)
 
-coins = [100,50,25]
-print("Total:", total(*coins))
+f(100,50,25)
