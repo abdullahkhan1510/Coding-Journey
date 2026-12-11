@@ -1,4 +1,4 @@
 def f(*args,**kwargs):
-    print("Positional: ",args)
+    print("Positional: ",kwargs)
 
-f(100,50,25)
+f(gal = 100, sic = 50, knu = 25)
