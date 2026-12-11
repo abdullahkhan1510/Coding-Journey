@@ -1,4 +1,11 @@
-def f(*args,**kwargs):
-    print("Positional: ",kwargs)
+def main():
+    yell("This","is","cs50")
 
-f(gal = 100, sic = 50, knu = 25)
+def yell(*words):
+    uppercased = []
+    for word in words:
+        uppercased.append(word.upper())
+    print(*uppercased)
+
+if __name__ =="__main__":
+    main()
