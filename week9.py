@@ -1,9 +1,8 @@
-def main():
-    yell("This","is","cs50")
+students =["Hermione","Harry","Ron"]
 
-def yell(words):
-    uppercased =[word.upper() for word in words]
-    print(*uppercased)
+gryffindors = []
 
-if __name__ =="__main__":
-    main()
+for student in students:
+    gryffindors.append({"name":student, "house": "gryffindor"})
+
+print(gryffindors)
