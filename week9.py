@@ -1,5 +1,11 @@
-students =["Hermione","Harry","Ron"]
+def main():
+    n = int(input("What's n: "))
+    for s in sheep(n):
+        print(s)
 
-gryffindors = [{"name":student, "house": "Gryffindor"} for student in students]
+def sheep(n):
+    for i in range(n):
+        yield "sheep"*i
 
-print(gryffindors)
+if __name__ == "__main__":
+    main()
