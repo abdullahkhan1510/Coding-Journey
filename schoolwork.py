@@ -1,27 +1,24 @@
-class BookRecord:
-    def __init__(self,book_id,title,pages):
-        self.book_id = book_id
-        self.title = title
-        self.pages = pages
+# a is 97, z is 122
+countnew = 0
+counts = []
+text = input("Enter some text: ").lower()
+for i in range(97,123):
+    count = 0
+    for letter in text:
+        if letter == chr(i):
+            count = count+1
+    counts.append(count)
     
-    def describe(self):
-        return self.title + " ("+ str(self.pages) + " pages)"
-    
-    def is_long(self):
-        return self.pages >= 300
-books = []
-for i in range(3):
-    bookid = int(input("Enter book id: "))
-    title = input("Enter title: ")
-    pages = int(input("Enter pages: "))
-    books.append(BookRecord(bookid,title,pages))
-for i in range (3):
-    print(books[i].describe())
+maxcount = counts[1]
+maxcounti = 0
+for i in range(len(counts)):
+    if counts[i] > maxcount:
+        maxcount = counts[i]
 
-count = 0
-for i in range(3):
-    if books[i].is_long():
-        count += 1
-    else:
-        pass
-print(f"Long books: {count}")
+for i in range(0,26):
+    if maxcount == counts[i]:
+        countnew += 1
+        maxcounti = i
+maxcounti = maxcounti+97
+lett = chr(maxcounti)
+print(f"{lett} is the most frequent letter. It appears {maxcount} times.")
