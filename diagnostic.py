@@ -1,8 +1,13 @@
-def two_sum(numbers, target):
-    seen = {}
-    for i in range(len(numbers)):
-        numneeded = target-numbers[i]
-        if numneeded in seen:
-            return [seen[numneeded],i]
-        seen[numbers[i]] = i
-    return None
+def max_profit(prices):
+    smallest = float("inf")
+    maxprofit = 0
+    for price in prices:
+        if price < smallest:
+            smallest = price
+        profit = price-smallest
+        if profit > maxprofit:
+            maxprofit = profit
+    return maxprofit
+    
+
+print(max_profit([7, 1, 5, 3, 6, 4]))
