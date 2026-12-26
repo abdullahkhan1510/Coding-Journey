@@ -1,13 +1,16 @@
-def missing_number(numbers):
-    nums1 = set()
-    for number in numbers:
-        nums1.add(number)
-    num2 = set()
-    for number in range(0,len(numbers)+1):
-        num2.add(number)
-    for number in num2:
-        if number in nums1:
-            pass
-        else:
-            return number
-print(missing_number([0,1,3,4]))
+def search_insert(numbers, target):
+    if target in numbers: 
+        for i in range(0,len(numbers)):
+            if numbers[i] == target:
+                return i
+    else:
+        
+        for i in range(0,len(numbers)):
+            if target > numbers[len(numbers)-1]:
+                return len(numbers)
+            elif target>numbers[i]:
+                pass
+            else:
+                return i
+    return 0
+print(search_insert([1, 3, 5, 6],4))
